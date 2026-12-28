@@ -25,7 +25,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.25'
+          go-version: '1.27'
 
       - name: Install Hydrophone
         run: go install sigs.k8s.io/hydrophone@latest
@@ -36,7 +36,7 @@ jobs:
           KUBE_CONFIG_DATA: ${{ secrets.KUBE_CONFIG_DATA }}
 
       - name: Run Hydrophone (dry run)
-        run: hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.37.1 --startup-timeout 5m --dry-run
+        run: hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.38.0 --startup-timeout 5m --dry-run
 ```
 
 **Notes:**
@@ -56,12 +56,12 @@ stages:
   - conformance
 
 hydrophone-conformance:
-  image: golang:1.25.0
+  image: golang:1.27.0
   stage: conformance
   script:
     - go install sigs.k8s.io/hydrophone@latest
     - echo "$KUBE_CONFIG_DATA" | base64 -d > ~/.kube/config
-    - hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.37.1 --startup-timeout 10m
+    - hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.38.0 --startup-timeout 10m
   only:
     - main
 ```
@@ -88,7 +88,7 @@ pipeline {
             steps {
                 sh 'go install sigs.k8s.io/hydrophone@latest'
                 sh 'echo $KUBE_CONFIG_DATA | base64 -d > $HOME/.kube/config'
-                sh 'hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.37.1 --startup-timeout 10m'
+                sh 'hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.38.0 --startup-timeout 10m'
             }
         }
     }
@@ -114,14 +114,14 @@ periodics:
   cluster: default
   spec:
     containers:
-    - image: golang:1.24.0
+    - image: golang:1.27.0
       command:
       - /bin/sh
       - -c
       - |
         go install sigs.k8s.io/hydrophone@latest
         echo "$KUBE_CONFIG_DATA" | base64 -d > /root/.kube/config
-        hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.37.1 --startup-timeout 10m
+        hydrophone --conformance --conformance-image registry.k8s.io/conformance:v1.38.0 --startup-timeout 10m
       env:
       - name: KUBE_CONFIG_DATA
         valueFrom:

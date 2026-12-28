@@ -80,7 +80,8 @@ func CreatePod(ctx context.Context, cs *kubernetes.Clientset, pod *corev1.Pod, t
 			lastStatus = &pod.Status
 
 		case <-deadline:
-			phase := corev1.PodUnknown
+			// corev1.PodUnknown is deprecated. Keep the same text in the error message.
+			phase := corev1.PodPhase("Unknown")
 			if lastStatus != nil {
 				phase = lastStatus.Phase
 			}
