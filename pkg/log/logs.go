@@ -29,7 +29,7 @@ import (
 // SetDefaultLogger set global logger with custom options.
 func SetDefaultLogger() {
 	slog.SetDefault(slog.New(
-		tint.NewHandler(os.Stderr, &tint.Options{
+		tint.NewTextHandler(os.Stderr, &tint.Options{
 			Level:      slog.LevelDebug,
 			TimeFormat: time.TimeOnly,
 			NoColor:    !isatty.IsTerminal(os.Stderr.Fd()),
